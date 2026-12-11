@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n>k\\ge 1$ be integers. For $1\\le i\\le k$",
+      "id": "block-domain",
+      "lean_fragment": "∀ k n : ℕ,\n    0 < k → K ≤ k → k < n →\n      B < Finset.sum (Finset.Icc 1 k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $a_{n+i}(k)$ be the largest divisor of $n+i$ whose prime factors are at most $k$. Writing $\\nu_p(m)$ for the exponent of the prime $p$ in $m$, we have\n\n$$a_{n+i}(k)=\\prod_{\\substack{p\\le k\\\\p\\text{ prime}}}p^{\\nu_p(n+i)}.$$\n\nThe empty product equals $1$.",
+      "id": "smooth-part",
+      "lean_fragment": "def erdosSmoothPart (k m : ℕ) : ℕ :=\n  Finset.prod ((Finset.range (k + 1)).filter Nat.Prime)\n    (fun p => p ^ (m.factorization p))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the reciprocal sum $\\sum_{i=1}^{k} 1/a_{n+i}(k)$ tend to infinity as $k\\to\\infty$, uniformly over integers $n>k$? That is, for every real $B$ does there exist a positive integer $K$ such that for every integer $k\\ge K$ and every integer $n>k$,",
+      "id": "uniform-threshold",
+      "lean_fragment": "∀ B : ℝ, ∃ K : ℕ, ∀ k n : ℕ,\n    0 < k → K ≤ k → k < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that for every integer $k\\ge K$ and every integer $n>k$,\n\n$$\\sum_{i=1}^{k}\\frac{1}{a_{n+i}(k)}>B\\ ?$$",
+      "id": "reciprocal-sum-bound",
+      "lean_fragment": "B < Finset.sum (Finset.Icc 1 k)\n        (fun i => (1 : ℝ) / (erdosSmoothPart k (n + i) : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d590d75c8d9eda1ed4032a3c41df1167ad8bf5cb",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement defines each smooth part by retaining full prime powers up to the block length and uses one length threshold for every admissible starting value.",
+      "credit": "Paul Erdős states the conjecture in Equation Seven on printed page 354 of his 1985 paper. He credits Imre Z. Ruzsa with the argument yielding the upper bound in Equation Eight for infinitely many starting values at each length.",
+      "motivation": "The conjecture asks whether the reciprocal sum for a block of consecutive integers eventually exceeds every fixed real bound even when the start is chosen separately for each block length.",
+      "statement": "Does the reciprocal sum $\\sum_{i=1}^{k} 1/a_{n+i}(k)$ tend to infinity as $k\\to\\infty$, uniformly over integers $n>k$? That is, for every real $B$ does there exist a positive integer $K$ such that for every integer $k\\ge K$ and every integer $n>k$,\n\n$$\\sum_{i=1}^{k}\\frac{1}{a_{n+i}(k)}>B\\ ?$$",
+      "title": "Erdős’s uniform divergence conjecture for reciprocals of smooth parts"
+    },
+    "zh": {
+      "contribution": "形式化定义保留底数不超过区间长度的完整素数幂，并在给定实数界后为所有合格起点选取同一个长度门槛。",
+      "credit": "保罗·埃尔德什在一九八五年论文印刷第 354 页公式七提出这条猜想。他把同页公式八的论证归功于伊姆雷·鲁扎，该论证给出每个长度下无穷多个起点的上界。",
+      "motivation": "猜想询问连续整数区间内各项光滑部分的倒数和是否最终超过任意固定实数界，即使每个区间长度都允许重新选择起点。",
+      "statement": "当 $k\\to\\infty$ 时，倒数和 $\\sum_{i=1}^{k} 1/a_{n+i}(k)$ 是否在所有整数 $n>k$ 上一致趋于无穷？也就是说，对任意实数 $B$，是否存在正整数 $K$，使得对每个整数 $k\\ge K$ 和每个整数 $n>k$，都有\n\n$$\\sum_{i=1}^{k}\\frac{1}{a_{n+i}(k)}>B\\ ?$$",
+      "title": "埃尔德什关于光滑部分倒数和一致发散的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-232325-358A-ErdosSmoothPartReciprocalSumDivergence",
+  "review_scope": {
+    "boundary_cases": "The cutoff can always be made positive by replacing it with its maximum with one. At length one the prime range is empty and the sole smooth part equals one.",
+    "correspondence": {
+      "conclusion": "Each real bound is eventually strictly below the reciprocal sum for all admissible starting values at each length beyond the cutoff.",
+      "correspondence": "The natural factorization exponents and the filtered prime range give the smooth part. The cutoff precedes both variable natural numbers and the sum uses real division.",
+      "definitions": "Equation One on printed page 353 and its continuation give the unique factorization into the part supported on primes at most the block length and the remaining factor.",
+      "hypotheses": "The block length is positive, the integer start is strictly larger than the length, and the summation runs from one through the length.",
+      "reviewer": "site-review-3oJTjCW2VmTX2HC2kIDUXZwWElfQxWp1B5zLWBzIUek",
+      "scope": "The frozen target records Erdős’s Equation Seven. Equation Three asks about the minimum smooth part and the passage after Equation Eight asks about sharp orders of magnitude.",
+      "source_statement": "On printed page 354, Equation Seven asks whether the sum of reciprocals of the smooth parts tends to infinity with the block length uniformly in the start."
+    },
+    "dependencies": "The Lean file imports Mathlib for natural factorization, primes, finite products and sums, and the real numbers. The source definition comes from Equation One.",
+    "domains": "The real bound is arbitrary. The cutoff, length, start, summation index and smooth parts are natural numbers, with the smooth parts coerced to the reals for division.",
+    "nonvacuity": "Every positive length has admissible starts including its successor and has at least one term. Each denominator is a product of positive powers.",
+    "preparer": "site-publication-d590d75c8d9eda1ed4032a3c41df1167ad8bf5cb",
+    "reviewer": "site-review-3oJTjCW2VmTX2HC2kIDUXZwWElfQxWp1B5zLWBzIUek",
+    "source_sha256": "564b64065bcbc260fdf50be0afe600023a390194a6dc2966cddcc8792ef2b45c",
+    "target_digest": "c757ff242ed4b5fa290dab7d66532fcb05c3baf19370eca65111448740b05c61"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Equation Seven and its surrounding paragraph on printed page 354. The factorization and the starting range are given at Equation One on printed page 353, with the factorization explained at the top of page 354.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős states the conjecture in Equation Seven. On the same printed page, he credits Imre Z. Ruzsa with the argument giving the upper bound in Equation Eight for infinitely many starting values at each length.",
+    "revision": "d590d75c8d9eda1ed4032a3c41df1167ad8bf5cb",
+    "sha256": "564b64065bcbc260fdf50be0afe600023a390194a6dc2966cddcc8792ef2b45c"
+  },
+  "source_digest": "564b64065bcbc260fdf50be0afe600023a390194a6dc2966cddcc8792ef2b45c",
+  "sources": {
+    "README.md": {
+      "sha256": "564b64065bcbc260fdf50be0afe600023a390194a6dc2966cddcc8792ef2b45c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The part of `m` supported on primes at most `k`, with their full exponents. -/\ndef erdosSmoothPart (k m : ℕ) : ℕ :=\n  Finset.prod ((Finset.range (k + 1)).filter Nat.Prime)\n    (fun p => p ^ (m.factorization p))\n\n/-- Erdős's Equation Seven, with one threshold for all starting values above the length. -/\ndef wishpool_target_prop : Prop :=\n  ∀ B : ℝ, ∃ K : ℕ, ∀ k n : ℕ,\n    0 < k → K ≤ k → k < n →\n      B < Finset.sum (Finset.Icc 1 k)\n        (fun i => (1 : ℝ) / (erdosSmoothPart k (n + i) : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "c757ff242ed4b5fa290dab7d66532fcb05c3baf19370eca65111448740b05c61"
+  },
+  "target_id": "proposition"
+}

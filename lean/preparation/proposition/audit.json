@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The start equal to the length is excluded. One and the full length are both included as summation indices.",
+      "clause": "block-domain",
+      "conclusion": "The bound is required at every eligible pair of length and start and the sum includes the entire block.",
+      "definitions": "The block consists of the integers obtained by adding each closed-interval index to the start.",
+      "dependencies": "The initial restriction is stated immediately before Equation One. Mathlib supplies the natural closed finite interval.",
+      "hypotheses": "The guards impose positive length, length at least the cutoff, and start strictly greater than length as in the frozen statement.",
+      "nonvacuity": "For any positive length its successor is a valid start, and index one lies in every such block.",
+      "quantifiers": "Every natural length and start passing the displayed guards is included after the common cutoff has been selected.",
+      "scope_and_credit": "The range comes from Erdős’s definition on printed page 353 and is inherited by the conjecture on the following page.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A prime equal to the length is included. A missing prime has exponent zero. The empty prime product equals one.",
+      "clause": "smooth-part",
+      "conclusion": "The product gives the unique largest divisor supported on the allowed primes, as required by the source factorization.",
+      "definitions": "Filtering the range through the length by primality and using the natural factorization exponent selects the full allowed prime powers.",
+      "dependencies": "This correspondence uses unique prime factorization and Mathlib’s natural factorization, primality filter and finite product.",
+      "hypotheses": "Each block term is positive because its start exceeds the positive length and its index is at least one.",
+      "nonvacuity": "The smooth part is positive even for a block term without allowed prime factors, so division has a positive denominator.",
+      "quantifiers": "For each index in the block the same product definition is applied to the corresponding integer and the same length.",
+      "scope_and_credit": "The decomposition is Erdős’s Equation One on printed page 353 with the explanation continued on printed page 354.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A cutoff of zero can be replaced by one using the positive length guard, so a positive cutoff is equivalent.",
+      "clause": "uniform-threshold",
+      "conclusion": "Placing the cutoff before both universally quantified variables gives the same threshold for every permissible start.",
+      "definitions": "Uniform divergence to positive infinity means the sum eventually exceeds that real bound across all admissible starts.",
+      "dependencies": "The quantifier order translates the words uniformly in the start in the paragraph surrounding Equation Seven.",
+      "hypotheses": "The guarded range requires positive length at or beyond the cutoff and a start greater than the length.",
+      "nonvacuity": "There are arbitrarily large positive lengths beyond every cutoff, and each admits its successor as a start.",
+      "quantifiers": "For every real bound there is a natural cutoff, followed by universal quantification over both the length and the starting value.",
+      "scope_and_credit": "Erdős states this uniform limit conjecture in Equation Seven on printed page 354. Equation Three has its own limit assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length one the sum has a single term equal to one. Equality to the chosen real bound does not satisfy the strict inequality.",
+      "clause": "reciprocal-sum-bound",
+      "conclusion": "Writing the real bound on the left of strict less than is the same as writing the reciprocal sum on the left of strict greater than.",
+      "definitions": "The summand is one divided in the reals by the smooth part of the indexed integer, with the sum taken over the closed interval.",
+      "dependencies": "The Lean sum uses the finite natural interval, the smooth-part definition, the natural-to-real coercion and real division.",
+      "hypotheses": "The length and start satisfy the source domain and every term in the finite interval has a positive smooth part.",
+      "nonvacuity": "Every guarded block contains a term and every denominator is positive, so the displayed sum is mathematically defined.",
+      "quantifiers": "The strict inequality applies at every length at or above the common cutoff and every start strictly above that length.",
+      "scope_and_credit": "Equation Seven is Erdős’s conjecture. The same page credits Ruzsa for the upper estimate of Equation Eight along infinitely many starts.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a84021e946f3644aa8318f775aeba9ae8ee6befbe3d35390a658d9785ff94d32",
+  "repository": "lean4human/L4H-20261211-232325-358A-ErdosSmoothPartReciprocalSumDivergence",
+  "reviewer_operation": "site-review-3oJTjCW2VmTX2HC2kIDUXZwWElfQxWp1B5zLWBzIUek",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Printed pages 353 and 354 give the starting range, factorization, indexed sum and its uniform divergence conjecture. All conditions of Equation Seven appear in the four matched clauses. The neighboring minimum conjecture and sharp-order question each have their own stated objective. Equation Eight gives an upper estimate along infinitely many starting values and is credited to Ruzsa. The addendum on printed page 362 reports results about later equations.",
+  "source_digest": "564b64065bcbc260fdf50be0afe600023a390194a6dc2966cddcc8792ef2b45c",
+  "target_id": "proposition"
+}
