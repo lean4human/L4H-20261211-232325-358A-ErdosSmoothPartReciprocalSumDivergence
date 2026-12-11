@@ -24,6 +24,30 @@
           "value": "这条猜想问的是，即使可以为每个区间长度分别挑选起点，光滑部分的倒数和是否最终仍会超过任意给定的界。"
         }
       },
+      "review": {
+        "boundary_cases": "The cutoff can always be made positive by replacing it with its maximum with one. At length one the prime range is empty and the sole smooth part equals one.",
+        "correspondence": {
+          "conclusion": "Each real bound is eventually strictly below the reciprocal sum for all admissible starting values at each length beyond the cutoff.",
+          "correspondence": "The natural factorization exponents and the filtered prime range give the smooth part. The cutoff precedes both variable natural numbers and the sum uses real division.",
+          "definitions": "Equation One on printed page 353 and its continuation give the unique factorization into the part supported on primes at most the block length and the remaining factor.",
+          "hypotheses": "The block length is positive, the integer start is strictly larger than the length, and the summation runs from one through the length.",
+          "reviewer": "site-review-3oJTjCW2VmTX2HC2kIDUXZwWElfQxWp1B5zLWBzIUek",
+          "scope": "The frozen target records Erdős’s Equation Seven. Equation Three asks about the minimum smooth part and the passage after Equation Eight asks about sharp orders of magnitude.",
+          "source_statement": "On printed page 354, Equation Seven asks whether the sum of reciprocals of the smooth parts tends to infinity with the block length uniformly in the start."
+        },
+        "dependencies": "The Lean file imports Mathlib for natural factorization, primes, finite products and sums, and the real numbers. The source definition comes from Equation One.",
+        "domains": "The real bound is arbitrary. The cutoff, length, start, summation index and smooth parts are natural numbers, with the smooth parts coerced to the reals for division.",
+        "evidence": {
+          "audit_sha256": "f307049ee4da3a921b7df2d9413b070c58a14c390d9158b6f13a9f1adce70728",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a84021e946f3644aa8318f775aeba9ae8ee6befbe3d35390a658d9785ff94d32"
+        },
+        "nonvacuity": "Every positive length has admissible starts including its successor and has at least one term. Each denominator is a product of positive powers.",
+        "preparer": "site-publication-d590d75c8d9eda1ed4032a3c41df1167ad8bf5cb",
+        "reviewer": "site-review-3oJTjCW2VmTX2HC2kIDUXZwWElfQxWp1B5zLWBzIUek",
+        "source_sha256": "564b64065bcbc260fdf50be0afe600023a390194a6dc2966cddcc8792ef2b45c",
+        "target_digest": "c757ff242ed4b5fa290dab7d66532fcb05c3baf19370eca65111448740b05c61"
+      },
       "source": {
         "authors": [
           "Paul Erdős"
@@ -34,7 +58,7 @@
         "revision": "d590d75c8d9eda1ed4032a3c41df1167ad8bf5cb",
         "sha256": "564b64065bcbc260fdf50be0afe600023a390194a6dc2966cddcc8792ef2b45c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c757ff242ed4b5fa290dab7d66532fcb05c3baf19370eca65111448740b05c61"
     }
   }
